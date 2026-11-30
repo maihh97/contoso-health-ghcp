@@ -1,0 +1,33 @@
+name: Feature request
+description: Ask for a change to Contoso Health
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Use made-up data only. Never paste real member details.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Who is affected, and what is hard for them today?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What should happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: How will we know it is done?
+      description: List the checks a reviewer can tick off.
+      placeholder: "- [ ] "
+  - type: checkboxes
+    id: data
+    attributes:
+      label: Personal data
+      options:
+        - label: This request uses made-up data only.
+          required: true

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your claims - Contoso Health</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <p class="demo-banner">Demo with synthetic data</p>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <div class="brand">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="8" class="brand__mark-tile"></rect>
+            <path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" class="brand__mark-cross"></path>
+          </svg>
+          <div>
+            <h1 class="brand__name">Contoso Health</h1>
+            <p class="brand__subtitle">Your claims</p>
+          </div>
+        </div>
+        <div class="viewing-as">
+          <label for="member-picker">Viewing as</label>
+          <select id="member-picker" name="member"></select>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <p id="load-error" class="notice notice--error" role="alert" hidden></p>
+
+      <section class="plan-summary" aria-labelledby="plan-heading">
+        <h2 id="plan-heading" class="visually-hidden">Your plan</h2>
+        <p id="plan-details" class="plan-summary__text">Loading your plan…</p>
+      </section>
+
+      <div class="layout">
+        <div class="layout__main">
+          <section class="card" aria-labelledby="claims-heading">
+            <div class="card__header">
+              <h2 id="claims-heading">Claims</h2>
+              <p class="card__hint">Choose a claim reference to see what has happened to it.</p>
+            </div>
+            <div class="table-wrap" role="region" aria-labelledby="claims-caption" tabindex="0">
+              <table class="claims-table">
+                <caption id="claims-caption">Your claims</caption>
+                <colgroup>
+                  <col class="claims-table__reference">
+                  <col class="claims-table__treatment">
+                  <col class="claims-table__clinic">
+                  <col class="claims-table__amount">
+                  <col class="claims-table__submitted">
+                  <col class="claims-table__status">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col">Claim</th>
+                    <th scope="col">Treatment</th>
+                    <th scope="col">Clinic</th>
+                    <th scope="col" class="numeric">Amount</th>
+                    <th scope="col">Submitted</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="claims-body"></tbody>
+              </table>
+            </div>
+            <p id="claims-empty" class="empty-state" hidden>You have not made any claims yet.</p>
+          </section>
+
+          <section id="claim-details" class="card details" aria-labelledby="details-heading" hidden>
+            <div class="details__header">
+              <h2 id="details-heading" tabindex="-1">Claim</h2>
+              <button type="button" id="close-details" class="button button--secondary">Close</button>
+            </div>
+            <dl id="details-facts" class="facts"></dl>
+            <h3 class="details__subheading">What has happened</h3>
+            <ol id="details-timeline" class="timeline"></ol>
+          </section>
+        </div>
+
+        <aside class="layout__side">
+          <section class="card" aria-labelledby="submit-heading">
+            <h2 id="submit-heading">Submit a claim</h2>
+            <p class="card__hint">Tell us about a treatment you have paid for. We usually reply within 5 working days.</p>
+            <form id="claim-form" class="claim-form" novalidate>
+              <div id="form-errors" class="errors" role="alert" hidden></div>
+
+              <div class="field">
+                <label for="treatment">Treatment</label>
+                <select id="treatment" name="treatmentType">
+                  <option value="">Choose a treatment</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="clinic">Clinic</label>
+                <select id="clinic" name="providerId">
+                  <option value="">Choose a clinic</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="amount">Amount (pounds)</label>
+                <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="For example, 45.50">
+              </div>
+
+              <div class="field">
+                <label for="notes">Notes (optional)</label>
+                <textarea id="notes" name="notes" rows="3" maxlength="400"></textarea>
+              </div>
+
+              <button type="submit" class="button">Submit claim</button>
+              <p id="form-success" class="notice notice--success" role="status"></p>
+            </form>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Contoso Health is a fictional company. This app is for demos and training only.</p>
+      </div>
+    </footer>
+  </body>
+</html>

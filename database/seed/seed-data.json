@@ -1,0 +1,3444 @@
+{
+  "description": "Made-up demo data for Contoso Health. All people, clinics and claims are fictional. Dates are stored as days before today. Created by scripts/generate-seed.ts (npm run seed:generate).",
+  "plans": [
+    {
+      "code": "ESSENTIAL",
+      "name": "Essential",
+      "perClaimLimitPence": 50000,
+      "excludedTreatments": [
+        "Talking therapy"
+      ]
+    },
+    {
+      "code": "PLUS",
+      "name": "Plus",
+      "perClaimLimitPence": 150000,
+      "excludedTreatments": []
+    },
+    {
+      "code": "PREMIER",
+      "name": "Premier",
+      "perClaimLimitPence": 300000,
+      "excludedTreatments": []
+    }
+  ],
+  "providers": [
+    {
+      "id": 1,
+      "name": "Woodgrove Physiotherapy",
+      "city": "Leeds",
+      "treatmentType": "Physiotherapy"
+    },
+    {
+      "id": 2,
+      "name": "Fabrikam Diagnostics",
+      "city": "Bristol",
+      "treatmentType": "Diagnostic scan"
+    },
+    {
+      "id": 3,
+      "name": "Northwind Dental Care",
+      "city": "Manchester",
+      "treatmentType": "Dental check-up"
+    },
+    {
+      "id": 4,
+      "name": "Tailspin Eye Care",
+      "city": "Glasgow",
+      "treatmentType": "Eye test"
+    },
+    {
+      "id": 5,
+      "name": "Litware Talking Therapies",
+      "city": "Cardiff",
+      "treatmentType": "Talking therapy"
+    },
+    {
+      "id": 6,
+      "name": "Proseware Health Clinic",
+      "city": "London",
+      "treatmentType": "Consultation"
+    }
+  ],
+  "members": [
+    {
+      "memberRef": "CH-100001",
+      "fullName": "Alex Hughes",
+      "email": "alex.hughes@example.com",
+      "dateOfBirth": "1987-08-15",
+      "planCode": "PLUS",
+      "joinedOn": "2020-06-01"
+    },
+    {
+      "memberRef": "CH-100002",
+      "fullName": "Sam Turner",
+      "email": "sam.turner@example.com",
+      "dateOfBirth": "1998-06-23",
+      "planCode": "ESSENTIAL",
+      "joinedOn": "2024-03-03"
+    },
+    {
+      "memberRef": "CH-100003",
+      "fullName": "Jordan Reed",
+      "email": "jordan.reed@example.com",
+      "dateOfBirth": "1957-01-25",
+      "planCode": "ESSENTIAL",
+      "joinedOn": "2021-09-11"
+    },
+    {
+      "memberRef": "CH-100004",
+      "fullName": "Taylor Morgan",
+      "email": "taylor.morgan@example.com",
+      "dateOfBirth": "1981-05-22",
+      "planCode": "PLUS",
+      "joinedOn": "2024-10-21"
+    },
+    {
+      "memberRef": "CH-100005",
+      "fullName": "Morgan Bennett",
+      "email": "morgan.bennett@example.com",
+      "dateOfBirth": "1990-07-25",
+      "planCode": "PLUS",
+      "joinedOn": "2017-09-25"
+    },
+    {
+      "memberRef": "CH-100006",
+      "fullName": "Riley Bennett",
+      "email": "riley.bennett@example.com",
+      "dateOfBirth": "1973-12-04",
+      "planCode": "PREMIER",
+      "joinedOn": "2022-12-25"
+    },
+    {
+      "memberRef": "CH-100007",
+      "fullName": "Casey Turner",
+      "email": "casey.turner@example.com",
+      "dateOfBirth": "1979-09-07",
+      "planCode": "PLUS",
+      "joinedOn": "2019-09-02"
+    },
+    {
+      "memberRef": "CH-100008",
+      "fullName": "Jamie Wilson",
+      "email": "jamie.wilson@example.com",
+      "dateOfBirth": "1987-09-04",
+      "planCode": "PLUS",
+      "joinedOn": "2022-12-28"
+    },
+    {
+      "memberRef": "CH-100009",
+      "fullName": "Avery Patel",
+      "email": "avery.patel@example.com",
+      "dateOfBirth": "1993-10-16",
+      "planCode": "PLUS",
+      "joinedOn": "2020-02-13"
+    },
+    {
+      "memberRef": "CH-100010",
+      "fullName": "Quinn Bennett",
+      "email": "quinn.bennett@example.com",
+      "dateOfBirth": "1970-11-20",
+      "planCode": "PREMIER",
+      "joinedOn": "2024-02-25"
+    },
+    {
+      "memberRef": "CH-100011",
+      "fullName": "Rowan Turner",
+      "email": "rowan.turner@example.com",
+      "dateOfBirth": "1976-05-08",
+      "planCode": "ESSENTIAL",
+      "joinedOn": "2021-09-18"
+    },
+    {
+      "memberRef": "CH-100012",
+      "fullName": "Harper Wilson",
+      "email": "harper.wilson@example.com",
+      "dateOfBirth": "1971-05-25",
+      "planCode": "PLUS",
+      "joinedOn": "2024-11-09"
+    },
+    {
+      "memberRef": "CH-100013",
+      "fullName": "Robin Patel",
+      "email": "robin.patel@example.com",
+      "dateOfBirth": "2001-08-15",
+      "planCode": "PLUS",
+      "joinedOn": "2020-06-04"
+    },
+    {
+      "memberRef": "CH-100014",
+      "fullName": "Charlie Reed",
+      "email": "charlie.reed@example.com",
+      "dateOfBirth": "1994-05-22",
+      "planCode": "ESSENTIAL",
+      "joinedOn": "2017-04-23"
+    },
+    {
+      "memberRef": "CH-100015",
+      "fullName": "Drew Clarke",
+      "email": "drew.clarke@example.com",
+      "dateOfBirth": "1962-07-21",
+      "planCode": "ESSENTIAL",
+      "joinedOn": "2024-06-19"
+    },
+    {
+      "memberRef": "CH-100016",
+      "fullName": "Emerson Wilson",
+      "email": "emerson.wilson@example.com",
+      "dateOfBirth": "1956-12-15",
+      "planCode": "PREMIER",
+      "joinedOn": "2022-06-19"
+    },
+    {
+      "memberRef": "CH-100017",
+      "fullName": "Finley Morgan",
+      "email": "finley.morgan@example.com",
+      "dateOfBirth": "1966-12-11",
+      "planCode": "ESSENTIAL",
+      "joinedOn": "2019-08-05"
+    },
+    {
+      "memberRef": "CH-100018",
+      "fullName": "Hayden Clarke",
+      "email": "hayden.clarke@example.com",
+      "dateOfBirth": "1958-06-05",
+      "planCode": "PREMIER",
+      "joinedOn": "2016-11-09"
+    },
+    {
+      "memberRef": "CH-100019",
+      "fullName": "Kai Morgan",
+      "email": "kai.morgan@example.com",
+      "dateOfBirth": "1996-07-02",
+      "planCode": "ESSENTIAL",
+      "joinedOn": "2020-09-20"
+    },
+    {
+      "memberRef": "CH-100020",
+      "fullName": "Logan Reed",
+      "email": "logan.reed@example.com",
+      "dateOfBirth": "1971-02-17",
+      "planCode": "PREMIER",
+      "joinedOn": "2024-01-23"
+    },
+    {
+      "memberRef": "CH-100021",
+      "fullName": "Parker Hughes",
+      "email": "parker.hughes@example.com",
+      "dateOfBirth": "1958-04-10",
+      "planCode": "PLUS",
+      "joinedOn": "2018-03-23"
+    },
+    {
+      "memberRef": "CH-100022",
+      "fullName": "Reese Hughes",
+      "email": "reese.hughes@example.com",
+      "dateOfBirth": "1994-07-05",
+      "planCode": "PREMIER",
+      "joinedOn": "2021-03-17"
+    },
+    {
+      "memberRef": "CH-100023",
+      "fullName": "Skyler Patel",
+      "email": "skyler.patel@example.com",
+      "dateOfBirth": "1959-08-27",
+      "planCode": "PREMIER",
+      "joinedOn": "2016-07-18"
+    },
+    {
+      "memberRef": "CH-100024",
+      "fullName": "Toby Clarke",
+      "email": "toby.clarke@example.com",
+      "dateOfBirth": "1987-12-02",
+      "planCode": "ESSENTIAL",
+      "joinedOn": "2023-11-24"
+    }
+  ],
+  "claims": [
+    {
+      "claimRef": "CLM-001001",
+      "memberRef": "CH-100007",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 4500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 338,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 335,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 330,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 327,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001002",
+      "memberRef": "CH-100003",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 4550,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 331,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 329,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 326,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 324,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001003",
+      "memberRef": "CH-100014",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 6500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 312,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 311,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 309,
+          "note": "Please send a receipt that shows the date of your treatment."
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 302,
+          "note": "Thank you. We have the information we asked for."
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 297,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 292,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001004",
+      "memberRef": "CH-100023",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 2500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 309,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 308,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 303,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 299,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001005",
+      "memberRef": "CH-100019",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 32000,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 295,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 294,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 292,
+          "note": "Please send the invoice from the clinic."
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 289,
+          "note": "Thank you. We have the information we asked for."
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 288,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 284,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001006",
+      "memberRef": "CH-100020",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 8900,
+      "status": "Paid",
+      "notes": "Second session in a course of treatment.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 292,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 290,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 287,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 282,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001007",
+      "memberRef": "CH-100018",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 4550,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 281,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 279,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 278,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 275,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001008",
+      "memberRef": "CH-100024",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 6000,
+      "status": "Paid",
+      "notes": "Second session in a course of treatment.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 279,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 276,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 275,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 271,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001009",
+      "memberRef": "CH-100002",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 13000,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 274,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 271,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 268,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 264,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001010",
+      "memberRef": "CH-100011",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 8900,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 263,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 260,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 258,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 255,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001011",
+      "memberRef": "CH-100012",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 19500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 261,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 258,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 255,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 251,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001012",
+      "memberRef": "CH-100003",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 4550,
+      "status": "Rejected",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 261,
+          "note": null
+        },
+        {
+          "status": "Rejected",
+          "daysAgo": 260,
+          "note": "This claim was sent twice. We have kept the other one."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001013",
+      "memberRef": "CH-100014",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 13000,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 260,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 257,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 256,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 252,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001014",
+      "memberRef": "CH-100016",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 45000,
+      "status": "Rejected",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 259,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 258,
+          "note": null
+        },
+        {
+          "status": "Rejected",
+          "daysAgo": 256,
+          "note": "We could not match this invoice to an appointment at the clinic."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001015",
+      "memberRef": "CH-100017",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 45000,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 245,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 244,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 239,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 237,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001016",
+      "memberRef": "CH-100016",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 8500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 239,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 237,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 235,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 233,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001017",
+      "memberRef": "CH-100021",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 6000,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 234,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 232,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 229,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 225,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001018",
+      "memberRef": "CH-100020",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 3800,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 233,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 231,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 230,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 228,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001019",
+      "memberRef": "CH-100005",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 19500,
+      "status": "Rejected",
+      "notes": "Follow-up appointment.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 227,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 225,
+          "note": null
+        },
+        {
+          "status": "Rejected",
+          "daysAgo": 222,
+          "note": "We could not match this invoice to an appointment at the clinic."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001020",
+      "memberRef": "CH-100003",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 8900,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 224,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 223,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 221,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 218,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001021",
+      "memberRef": "CH-100010",
+      "providerId": 5,
+      "treatmentType": "Talking therapy",
+      "amountPence": 6500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 214,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 211,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 210,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 208,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001022",
+      "memberRef": "CH-100004",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 6500,
+      "status": "Paid",
+      "notes": "Paid at the clinic on the day.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 212,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 210,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 206,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 202,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001023",
+      "memberRef": "CH-100007",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 8500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 207,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 204,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 200,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 196,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001024",
+      "memberRef": "CH-100015",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 4500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 207,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 206,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 203,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 199,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001025",
+      "memberRef": "CH-100014",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 39500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 200,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 199,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 194,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 189,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001026",
+      "memberRef": "CH-100013",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 6000,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 199,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 197,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 194,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 191,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001027",
+      "memberRef": "CH-100022",
+      "providerId": 5,
+      "treatmentType": "Talking therapy",
+      "amountPence": 26000,
+      "status": "Rejected",
+      "notes": "Second session in a course of treatment.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 196,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 194,
+          "note": null
+        },
+        {
+          "status": "Rejected",
+          "daysAgo": 192,
+          "note": "We have already paid for this treatment in another claim."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001028",
+      "memberRef": "CH-100024",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 32000,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 195,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 194,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 191,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 188,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001029",
+      "memberRef": "CH-100018",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 5500,
+      "status": "Rejected",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 193,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 192,
+          "note": null
+        },
+        {
+          "status": "Rejected",
+          "daysAgo": 189,
+          "note": "This claim was sent twice. We have kept the other one."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001030",
+      "memberRef": "CH-100008",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 6000,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 190,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 188,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 186,
+          "note": "Please send a receipt that shows the date of your treatment."
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 181,
+          "note": "Thank you. We have the information we asked for."
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 177,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 175,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001031",
+      "memberRef": "CH-100011",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 17500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 189,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 187,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 184,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 182,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001032",
+      "memberRef": "CH-100020",
+      "providerId": 5,
+      "treatmentType": "Talking therapy",
+      "amountPence": 48000,
+      "status": "Paid",
+      "notes": "Booked after a referral from my GP.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 185,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 182,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 178,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 173,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001033",
+      "memberRef": "CH-100019",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 8500,
+      "status": "Paid",
+      "notes": "Paid at the clinic on the day.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 185,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 182,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 179,
+          "note": "Please tell us the date of your appointment."
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 175,
+          "note": "Thank you. We have the information we asked for."
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 172,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 168,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001034",
+      "memberRef": "CH-100007",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 32000,
+      "status": "Paid",
+      "notes": "Follow-up appointment.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 185,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 182,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 177,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 172,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001035",
+      "memberRef": "CH-100008",
+      "providerId": 5,
+      "treatmentType": "Talking therapy",
+      "amountPence": 38000,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 164,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 162,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 159,
+          "note": "Please send a receipt that shows the date of your treatment."
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 153,
+          "note": "Thank you. We have the information we asked for."
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 149,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 147,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001036",
+      "memberRef": "CH-100009",
+      "providerId": 5,
+      "treatmentType": "Talking therapy",
+      "amountPence": 9500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 160,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 157,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 153,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 151,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001037",
+      "memberRef": "CH-100021",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 22000,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 157,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 154,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 149,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 146,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001038",
+      "memberRef": "CH-100006",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 3500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 153,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 151,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 148,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 144,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001039",
+      "memberRef": "CH-100016",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 62500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 152,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 150,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 148,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 144,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001040",
+      "memberRef": "CH-100006",
+      "providerId": 5,
+      "treatmentType": "Talking therapy",
+      "amountPence": 8000,
+      "status": "Rejected",
+      "notes": "Paid at the clinic on the day.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 152,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 149,
+          "note": null
+        },
+        {
+          "status": "Rejected",
+          "daysAgo": 147,
+          "note": "This claim was sent twice. We have kept the other one."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001041",
+      "memberRef": "CH-100009",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 4550,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 150,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 148,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 143,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 138,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001042",
+      "memberRef": "CH-100007",
+      "providerId": 5,
+      "treatmentType": "Talking therapy",
+      "amountPence": 48000,
+      "status": "Rejected",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 132,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 129,
+          "note": null
+        },
+        {
+          "status": "Rejected",
+          "daysAgo": 124,
+          "note": "We could not match this invoice to an appointment at the clinic."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001043",
+      "memberRef": "CH-100004",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 6500,
+      "status": "Paid",
+      "notes": "Second session in a course of treatment.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 128,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 127,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 123,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 120,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001044",
+      "memberRef": "CH-100017",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 3500,
+      "status": "Rejected",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 128,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 125,
+          "note": null
+        },
+        {
+          "status": "Rejected",
+          "daysAgo": 123,
+          "note": "We could not match this invoice to an appointment at the clinic."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001045",
+      "memberRef": "CH-100012",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 4500,
+      "status": "Paid",
+      "notes": "Paid at the clinic on the day.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 119,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 117,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 115,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 110,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001046",
+      "memberRef": "CH-100008",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 19500,
+      "status": "Rejected",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 114,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 111,
+          "note": null
+        },
+        {
+          "status": "Rejected",
+          "daysAgo": 107,
+          "note": "This claim was sent twice. We have kept the other one."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001047",
+      "memberRef": "CH-100005",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 5500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 109,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 107,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 106,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 103,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001048",
+      "memberRef": "CH-100020",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 6000,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 109,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 106,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 102,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 98,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001049",
+      "memberRef": "CH-100022",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 19500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 96,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 93,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 92,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 89,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001050",
+      "memberRef": "CH-100005",
+      "providerId": 5,
+      "treatmentType": "Talking therapy",
+      "amountPence": 26000,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 87,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 86,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 83,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 78,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001051",
+      "memberRef": "CH-100010",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 2500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 86,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 84,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 82,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 80,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001052",
+      "memberRef": "CH-100004",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 5500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 74,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 72,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 69,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 66,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001053",
+      "memberRef": "CH-100013",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 15000,
+      "status": "Paid",
+      "notes": "Second session in a course of treatment.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 74,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 71,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 67,
+          "note": "Please send the referral letter from your GP."
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 58,
+          "note": "Thank you. We have the information we asked for."
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 53,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 50,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001054",
+      "memberRef": "CH-100018",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 185000,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 70,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 68,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 67,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 62,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001055",
+      "memberRef": "CH-100012",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 13000,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 70,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 67,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 64,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 62,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001056",
+      "memberRef": "CH-100023",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 3800,
+      "status": "InReview",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 61,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 60,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 58,
+          "note": "Please send the invoice from the clinic."
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 54,
+          "note": "Thank you. We have the information we asked for."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001057",
+      "memberRef": "CH-100004",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 19500,
+      "status": "Rejected",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 58,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 57,
+          "note": null
+        },
+        {
+          "status": "Rejected",
+          "daysAgo": 53,
+          "note": "We have already paid for this treatment in another claim."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001058",
+      "memberRef": "CH-100008",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 17500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 54,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 51,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 46,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 44,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001059",
+      "memberRef": "CH-100009",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 22000,
+      "status": "Submitted",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 52,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001060",
+      "memberRef": "CH-100006",
+      "providerId": 5,
+      "treatmentType": "Talking therapy",
+      "amountPence": 9500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 50,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 49,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 48,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 44,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001061",
+      "memberRef": "CH-100012",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 17500,
+      "status": "InReview",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 44,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 42,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 39,
+          "note": "Please send the invoice from the clinic."
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 30,
+          "note": "Thank you. We have the information we asked for."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001062",
+      "memberRef": "CH-100007",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 5500,
+      "status": "Submitted",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 38,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001063",
+      "memberRef": "CH-100007",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 39500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 36,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 33,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 32,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 28,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001064",
+      "memberRef": "CH-100010",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 4550,
+      "status": "InReview",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 33,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 32,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 31,
+          "note": "Please send a receipt that shows the date of your treatment."
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 25,
+          "note": "Thank you. We have the information we asked for."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001065",
+      "memberRef": "CH-100020",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 15000,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 32,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 29,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 26,
+          "note": "Please send the invoice from the clinic."
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 20,
+          "note": "Thank you. We have the information we asked for."
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 15,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 12,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001066",
+      "memberRef": "CH-100010",
+      "providerId": 5,
+      "treatmentType": "Talking therapy",
+      "amountPence": 9500,
+      "status": "Submitted",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 29,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001067",
+      "memberRef": "CH-100007",
+      "providerId": 5,
+      "treatmentType": "Talking therapy",
+      "amountPence": 9500,
+      "status": "InformationRequested",
+      "notes": "Follow-up appointment.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 29,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 27,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 24,
+          "note": "Please tell us the date of your appointment."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001068",
+      "memberRef": "CH-100009",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 2500,
+      "status": "InformationRequested",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 27,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 24,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 22,
+          "note": "Please send a receipt that shows the date of your treatment."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001069",
+      "memberRef": "CH-100011",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 2500,
+      "status": "InformationRequested",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 27,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 24,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 20,
+          "note": "Please tell us the date of your appointment."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001070",
+      "memberRef": "CH-100018",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 4500,
+      "status": "InReview",
+      "notes": "Booked after a referral from my GP.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 26,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 24,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 23,
+          "note": "Please send a receipt that shows the date of your treatment."
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 16,
+          "note": "Thank you. We have the information we asked for."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001071",
+      "memberRef": "CH-100023",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 19500,
+      "status": "InformationRequested",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 26,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 24,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 23,
+          "note": "Please send a receipt that shows the date of your treatment."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001072",
+      "memberRef": "CH-100012",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 12000,
+      "status": "InformationRequested",
+      "notes": "Second session in a course of treatment.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 24,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 21,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 19,
+          "note": "Please send a receipt that shows the date of your treatment."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001073",
+      "memberRef": "CH-100004",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 45000,
+      "status": "InformationRequested",
+      "notes": "Booked after a referral from my GP.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 23,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 21,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 19,
+          "note": "Please send the invoice from the clinic."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001074",
+      "memberRef": "CH-100021",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 22000,
+      "status": "Submitted",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 23,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001075",
+      "memberRef": "CH-100007",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 85000,
+      "status": "InReview",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 21,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 20,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 19,
+          "note": "Please send the invoice from the clinic."
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 13,
+          "note": "Thank you. We have the information we asked for."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001076",
+      "memberRef": "CH-100012",
+      "providerId": 5,
+      "treatmentType": "Talking therapy",
+      "amountPence": 26000,
+      "status": "Submitted",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 19,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001077",
+      "memberRef": "CH-100005",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 5500,
+      "status": "InformationRequested",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 19,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 18,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 16,
+          "note": "Please send the referral letter from your GP."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001078",
+      "memberRef": "CH-100023",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 5500,
+      "status": "InReview",
+      "notes": "Paid at the clinic on the day.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 17,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 15,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001079",
+      "memberRef": "CH-100004",
+      "providerId": 5,
+      "treatmentType": "Talking therapy",
+      "amountPence": 9500,
+      "status": "InformationRequested",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 16,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 15,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 13,
+          "note": "Please send a receipt that shows the date of your treatment."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001080",
+      "memberRef": "CH-100007",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 39500,
+      "status": "Submitted",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 16,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001081",
+      "memberRef": "CH-100023",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 24500,
+      "status": "InformationRequested",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 16,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 13,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 10,
+          "note": "Please send the invoice from the clinic."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001082",
+      "memberRef": "CH-100012",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 32000,
+      "status": "InformationRequested",
+      "notes": "Paid at the clinic on the day.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 15,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 13,
+          "note": null
+        },
+        {
+          "status": "InformationRequested",
+          "daysAgo": 11,
+          "note": "Please tell us the date of your appointment."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001083",
+      "memberRef": "CH-100014",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 3500,
+      "status": "InReview",
+      "notes": "Second session in a course of treatment.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 13,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 10,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001084",
+      "memberRef": "CH-100004",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 3500,
+      "status": "Approved",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 12,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 11,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 6,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001085",
+      "memberRef": "CH-100005",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 27500,
+      "status": "Paid",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 12,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 11,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 7,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        },
+        {
+          "status": "Paid",
+          "daysAgo": 2,
+          "note": "Paid into your bank account."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001086",
+      "memberRef": "CH-100001",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 62500,
+      "status": "InReview",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 12,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 11,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001087",
+      "memberRef": "CH-100017",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 5500,
+      "status": "Approved",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 11,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 9,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 5,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001088",
+      "memberRef": "CH-100020",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 22000,
+      "status": "InReview",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 11,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 10,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001089",
+      "memberRef": "CH-100024",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 6000,
+      "status": "InReview",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 10,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 9,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001090",
+      "memberRef": "CH-100021",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 5500,
+      "status": "InReview",
+      "notes": "Booked after a referral from my GP.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 10,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 7,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001091",
+      "memberRef": "CH-100012",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 12000,
+      "status": "InReview",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 10,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 8,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001092",
+      "memberRef": "CH-100001",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 13000,
+      "status": "Submitted",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 10,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001093",
+      "memberRef": "CH-100004",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 22000,
+      "status": "InReview",
+      "notes": "Follow-up appointment.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 9,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 7,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001094",
+      "memberRef": "CH-100010",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 5500,
+      "status": "Submitted",
+      "notes": "Booked after a referral from my GP.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 9,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001095",
+      "memberRef": "CH-100019",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 25000,
+      "status": "Approved",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 9,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 8,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 4,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001096",
+      "memberRef": "CH-100019",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 12000,
+      "status": "Submitted",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 9,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001097",
+      "memberRef": "CH-100018",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 4550,
+      "status": "Submitted",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 9,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001098",
+      "memberRef": "CH-100010",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 24500,
+      "status": "Approved",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 9,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 7,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 6,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001099",
+      "memberRef": "CH-100002",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 27500,
+      "status": "Submitted",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 9,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001100",
+      "memberRef": "CH-100023",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 12000,
+      "status": "Approved",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 8,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 5,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 1,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001101",
+      "memberRef": "CH-100002",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 22000,
+      "status": "Approved",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 7,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 5,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 1,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001102",
+      "memberRef": "CH-100018",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 27500,
+      "status": "InReview",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 7,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 4,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001103",
+      "memberRef": "CH-100019",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 7500,
+      "status": "Approved",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 7,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 6,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 5,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001104",
+      "memberRef": "CH-100011",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 5500,
+      "status": "InReview",
+      "notes": "Second session in a course of treatment.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 7,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 4,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001105",
+      "memberRef": "CH-100001",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 2500,
+      "status": "Approved",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 6,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 5,
+          "note": null
+        },
+        {
+          "status": "Approved",
+          "daysAgo": 0,
+          "note": "We will pay this claim into your bank account within 5 working days."
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001106",
+      "memberRef": "CH-100015",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 6000,
+      "status": "InReview",
+      "notes": "Second session in a course of treatment.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 6,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 3,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001107",
+      "memberRef": "CH-100022",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 19500,
+      "status": "Submitted",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 6,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001108",
+      "memberRef": "CH-100003",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 6000,
+      "status": "InReview",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 6,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 4,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001109",
+      "memberRef": "CH-100002",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 6000,
+      "status": "InReview",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 5,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 4,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001110",
+      "memberRef": "CH-100017",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 32000,
+      "status": "Submitted",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 5,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001111",
+      "memberRef": "CH-100020",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 45000,
+      "status": "Submitted",
+      "notes": "Second session in a course of treatment.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 5,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001112",
+      "memberRef": "CH-100021",
+      "providerId": 6,
+      "treatmentType": "Consultation",
+      "amountPence": 17500,
+      "status": "Submitted",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 5,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001113",
+      "memberRef": "CH-100001",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 6500,
+      "status": "Submitted",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 4,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001114",
+      "memberRef": "CH-100017",
+      "providerId": 3,
+      "treatmentType": "Dental check-up",
+      "amountPence": 12000,
+      "status": "InReview",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 4,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 2,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001115",
+      "memberRef": "CH-100022",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 4500,
+      "status": "InReview",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 4,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 2,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001116",
+      "memberRef": "CH-100016",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 6000,
+      "status": "InReview",
+      "notes": "Paid at the clinic on the day.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 3,
+          "note": null
+        },
+        {
+          "status": "InReview",
+          "daysAgo": 0,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001117",
+      "memberRef": "CH-100004",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 4550,
+      "status": "Submitted",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 2,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001118",
+      "memberRef": "CH-100019",
+      "providerId": 2,
+      "treatmentType": "Diagnostic scan",
+      "amountPence": 24500,
+      "status": "Submitted",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 1,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001119",
+      "memberRef": "CH-100003",
+      "providerId": 1,
+      "treatmentType": "Physiotherapy",
+      "amountPence": 6000,
+      "status": "Submitted",
+      "notes": null,
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 0,
+          "note": null
+        }
+      ]
+    },
+    {
+      "claimRef": "CLM-001120",
+      "memberRef": "CH-100015",
+      "providerId": 4,
+      "treatmentType": "Eye test",
+      "amountPence": 2500,
+      "status": "Submitted",
+      "notes": "Booked after a referral from my GP.",
+      "events": [
+        {
+          "status": "Submitted",
+          "daysAgo": 0,
+          "note": null
+        }
+      ]
+    }
+  ]
+}

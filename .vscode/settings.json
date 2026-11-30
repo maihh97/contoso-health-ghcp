@@ -1,0 +1,14 @@
+{
+  "chat.useAgentsMdFile": true,
+  "chat.useNestedAgentsMdFiles": true,
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Use British English. Write a summary line of no more than 60 characters in the imperative mood, then a blank line, then one or two plain sentences on why the change was made. Add 'Fixes #<number>' when there is an issue. Never include personal data."
+    }
+  ],
+  "github.copilot.chat.pullRequestDescriptionGeneration.instructions": [
+    {
+      "text": "Use British English and plain words. Follow the sections in .github/pull_request_template.md, link the issue with 'Fixes #<number>', list the tests you added and never include personal data."
+    }
+  ]
+}

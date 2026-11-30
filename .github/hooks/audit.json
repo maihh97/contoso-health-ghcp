@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "node .github/hooks/scripts/audit-log.mjs sessionStart",
+        "powershell": "node .github/hooks/scripts/audit-log.mjs sessionStart",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ],
+    "userPromptSubmitted": [
+      {
+        "type": "command",
+        "bash": "node .github/hooks/scripts/audit-log.mjs userPromptSubmitted",
+        "powershell": "node .github/hooks/scripts/audit-log.mjs userPromptSubmitted",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ],
+    "postToolUse": [
+      {
+        "type": "command",
+        "bash": "node .github/hooks/scripts/audit-log.mjs postToolUse",
+        "powershell": "node .github/hooks/scripts/audit-log.mjs postToolUse",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ],
+    "errorOccurred": [
+      {
+        "type": "command",
+        "bash": "node .github/hooks/scripts/audit-log.mjs errorOccurred",
+        "powershell": "node .github/hooks/scripts/audit-log.mjs errorOccurred",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ],
+    "sessionEnd": [
+      {
+        "type": "command",
+        "bash": "node .github/hooks/scripts/audit-log.mjs sessionEnd",
+        "powershell": "node .github/hooks/scripts/audit-log.mjs sessionEnd",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

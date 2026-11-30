@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "contoso-health": {
+      "type": "local",
+      "command": "node",
+      "args": [
+        "src/mcp/server.ts"
+      ],
+      "tools": [
+        "*"
+      ]
+    }
+  }
+}
