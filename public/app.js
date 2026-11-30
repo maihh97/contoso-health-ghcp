@@ -10,6 +10,7 @@ const elements = {
   detailsHeading: document.querySelector("#details-heading"),
   detailsFacts: document.querySelector("#details-facts"),
   detailsTimeline: document.querySelector("#details-timeline"),
+  downloadSummary: document.querySelector("#download-summary"),
   closeDetails: document.querySelector("#close-details"),
   form: document.querySelector("#claim-form"),
   formErrors: document.querySelector("#form-errors"),
@@ -191,6 +192,7 @@ function renderDetails(claim, events) {
   });
 
   elements.detailsHeading.textContent = `Claim ${claim.claimRef}`;
+  elements.downloadSummary.href = `/api/claims/${encodeURIComponent(claim.claimRef)}/summary`;
   elements.detailsFacts.replaceChildren(...facts);
   elements.detailsTimeline.replaceChildren(...timeline);
 }

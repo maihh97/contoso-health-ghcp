@@ -6,6 +6,7 @@ import type { StorageMode } from "./config.ts";
 import type { ClaimRepository } from "./data/repository.ts";
 import {
   claimStatuses,
+  formatClaimSummary,
   isClaimRef,
   isClaimStatus,
   isMemberRef,
@@ -289,6 +290,24 @@ export function createApp({ repository, logger, storage, publicDir = defaultPubl
     sendJson(res, 200, { claim: toClaimView(claim), events: events.map(toEventView) });
   }
 
+  async function getClaimSummary({ res, params }: RouteContext): Promise<void> {
+    const claimRef = params[0] ?? "";
+    const claim = isClaimRef(claimRef) ? await repository.getClaim(claimRef) : null;
+    if (!claim) {
+      sendJson(res, 404, { error: "We could not find that claim." });
+      return;
+    }
+    const events = await repository.listClaimEvents(claimRef);
+    const summary = formatClaimSummary(claim, events);
+    res.writeHead(200, {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Content-Disposition": `attachment; filename="${claimRef}-summary.txt"`,
+      "Content-Length": Buffer.byteLength(summary),
+      "Cache-Control": "no-store",
+    });
+    res.end(summary);
+  }
+
   async function submitClaim({ req, res }: RouteContext): Promise<void> {
     const body = await readJsonBody(req);
     const memberRef = readText(body.memberRef).trim();
@@ -363,6 +382,7 @@ export function createApp({ repository, logger, storage, publicDir = defaultPubl
     { method: "GET", pattern: /^\/api\/members\/([^/]+)$/, handle: getMember },
     { method: "GET", pattern: /^\/api\/claims$/, handle: getClaims },
     { method: "POST", pattern: /^\/api\/claims$/, handle: submitClaim },
+    { method: "GET", pattern: /^\/api\/claims\/([^/]+)\/summary$/, handle: getClaimSummary },
     { method: "GET", pattern: /^\/api\/claims\/([^/]+)$/, handle: getClaim },
     { method: "PATCH", pattern: /^\/api\/claims\/([^/]+)\/status$/, handle: changeClaimStatus },
   ];

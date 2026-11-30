@@ -41,6 +41,10 @@ describe("claims page", () => {
     assert.match(html, /<div\b[^>]*id="form-errors"[^>]*role="alert"/);
   });
 
+  test("offers a download summary link in the claim details", () => {
+    assert.match(html, /<a\b[^>]*id="download-summary"[^>]*download[^>]*>Download summary<\/a>/);
+  });
+
   test("has a caption on the claims table", () => {
     assert.match(html, /<caption[^>]*>Your claims<\/caption>/);
   });
