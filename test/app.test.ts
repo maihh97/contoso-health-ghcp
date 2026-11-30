@@ -296,6 +296,24 @@ describe("Contoso Health API", () => {
     assert.equal(missing.status, 404);
   });
 
+  test("GET /api/operations/report returns claims waiting more than 14 days for a decision", async () => {
+    const response = await fetch(`${app.baseUrl}/api/operations/report`);
+    assert.equal(response.status, 200);
+    const body = (await response.json()) as { items: Array<Record<string, unknown>> };
+    assert.ok(Array.isArray(body.items));
+
+    if (body.items.length > 0) {
+      const item = body.items[0];
+      assert.ok(typeof item.claimRef === "string");
+      assert.ok(typeof item.memberRef === "string");
+      assert.ok(typeof item.treatmentType === "string");
+      assert.ok(typeof item.clinicName === "string");
+      assert.ok(typeof item.amountPounds === "number");
+      assert.ok(typeof item.daysWaiting === "number");
+      assert.ok(item.daysWaiting > 14, "daysWaiting should be greater than 14");
+    }
+  });
+
   test("serves the claims page", async () => {
     const response = await fetch(`${app.baseUrl}/`);
     assert.equal(response.status, 200);

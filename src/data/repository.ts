@@ -4,6 +4,7 @@ import type {
   ClaimStatus,
   Member,
   MemberSummary,
+  OperationsReportItem,
   Plan,
   PlanCode,
   Provider,
@@ -41,6 +42,8 @@ export interface ClaimRepository {
   getClaim(claimRef: string): Promise<Claim | null>;
   /** Oldest first. */
   listClaimEvents(claimRef: string): Promise<ClaimEvent[]>;
+  /** Oldest first. Claims waiting more than 14 days for a decision. */
+  listOperationsReport(): Promise<OperationsReportItem[]>;
   /** Saves a new claim with the status Submitted and gives it the next claim reference. */
   createClaim(newClaim: NewClaim): Promise<Claim>;
   /** Moves a claim to a new status if the claim rules allow it, and records the change. */

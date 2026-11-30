@@ -69,6 +69,15 @@ interface ClaimEventRow {
   Note: string | null;
 }
 
+interface OperationsReportRow {
+  ClaimRef: string;
+  MemberRef: string;
+  TreatmentType: TreatmentType;
+  ProviderName: string;
+  AmountPounds: number;
+  DaysWaiting: number;
+}
+
 const planColumns = "p.PlanCode, p.PlanName, p.PerClaimLimitPence";
 
 const providerColumns = "p.ProviderId, p.ProviderName, p.City, p.TreatmentType";
@@ -95,6 +104,8 @@ FROM dbo.ClaimEvents AS e
 JOIN dbo.Claims AS c ON c.ClaimId = e.ClaimId
 WHERE c.ClaimRef = @ClaimRef
 ORDER BY e.OccurredOn, e.ClaimEventId;`;
+
+const listOperationsReportSql = "EXEC dbo.usp_ClaimsAwaitingDecision;";
 
 const nextClaimNumberSql = "SELECT NEXT VALUE FOR dbo.ClaimNumbers AS ClaimNumber;";
 
@@ -187,6 +198,17 @@ function toClaimEvent(row: ClaimEventRow): ClaimEvent {
   return { claimRef: row.ClaimRef, status: row.Status, occurredOn: row.OccurredOn.toISOString(), note: row.Note };
 }
 
+function toOperationsReportItem(row: OperationsReportRow): OperationsReportItem {
+  return {
+    claimRef: row.ClaimRef,
+    memberRef: row.MemberRef,
+    treatmentType: row.TreatmentType,
+    clinicName: row.ProviderName,
+    amountPounds: row.AmountPounds,
+    daysWaiting: row.DaysWaiting,
+  };
+}
+
 async function findClaim(client: SqlClient, claimRef: string): Promise<Claim | null> {
   const rows = await client.query<ClaimRow>(getClaimSql, [claimRefParam(claimRef)]);
   return rows[0] ? toClaim(rows[0]) : null;
@@ -270,6 +292,11 @@ WHERE m.MemberRef = @MemberRef;`,
     async listClaimEvents(claimRef) {
       const rows = await client.query<ClaimEventRow>(listClaimEventsSql, [claimRefParam(claimRef)]);
       return rows.map(toClaimEvent);
+    },
+
+    async listOperationsReport() {
+      const rows = await client.query<OperationsReportRow>(listOperationsReportSql);
+      return rows.map(toOperationsReportItem);
     },
 
     async createClaim(newClaim: NewClaim) {

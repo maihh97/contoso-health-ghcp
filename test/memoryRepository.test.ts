@@ -3,7 +3,7 @@ import { describe, test } from "node:test";
 import { createMemoryRepository } from "../src/data/memoryRepository.ts";
 import { fixedNow, loadTestSeed } from "./helpers.ts";
 
-const later = new Date("2026-11-13T10:00:00.000Z");
+const later = new Date("2027-02-11T10:00:00.000Z");
 
 function createRepository() {
   return createMemoryRepository(loadTestSeed(), { now: () => later });
@@ -130,5 +130,30 @@ describe("memory repository", () => {
     const repository = createMemoryRepository(loadTestSeed(fixedNow));
     const claims = await repository.listClaims({});
     assert.ok(claims.every((claim) => claim.submittedOn <= fixedNow.toISOString()));
+  });
+
+  test("lists operations report with claims waiting more than 14 days for a decision", async () => {
+    const repository = createRepository();
+    const items = await repository.listOperationsReport();
+    assert.ok(Array.isArray(items));
+
+    for (const item of items) {
+      assert.ok(typeof item.claimRef === "string", "claimRef should be a string");
+      assert.ok(typeof item.memberRef === "string", "memberRef should be a string");
+      assert.ok(typeof item.treatmentType === "string", "treatmentType should be a string");
+      assert.ok(typeof item.clinicName === "string", "clinicName should be a string");
+      assert.ok(typeof item.amountPounds === "number", "amountPounds should be a number");
+      assert.ok(typeof item.daysWaiting === "number", "daysWaiting should be a number");
+      assert.ok(item.daysWaiting > 14, "daysWaiting should be greater than 14");
+    }
+
+    if (items.length > 1) {
+      for (let i = 1; i < items.length; i++) {
+        assert.ok(
+          items[i - 1]!.daysWaiting >= items[i]!.daysWaiting,
+          "items should be sorted by daysWaiting descending (oldest first)",
+        );
+      }
+    }
   });
 });

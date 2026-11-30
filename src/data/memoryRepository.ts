@@ -1,5 +1,5 @@
 import { canTransition, firstNewClaimNumber, formatClaimRef, isDecision } from "../domain/claimRules.ts";
-import type { Claim, ClaimEvent, ClaimStatus, Member, Plan, Provider } from "../domain/types.ts";
+import type { Claim, ClaimEvent, ClaimStatus, Member, OperationsReportItem, Plan, Provider } from "../domain/types.ts";
 import type { ClaimFilter, ClaimRepository, NewClaim, StatusChangeResult } from "./repository.ts";
 import type { SeedData } from "./seed.ts";
 
@@ -126,6 +126,29 @@ export function createMemoryRepository(seed: SeedData, options: MemoryRepository
       }
       events.push({ claimRef, status: to, occurredOn: timestamp, note });
       return { ok: true, claim: structuredClone(claim), from };
+    },
+
+    async listOperationsReport(): Promise<OperationsReportItem[]> {
+      const fourteenDaysInMs = 14 * 24 * 60 * 60 * 1000;
+      const now_ms = now().getTime();
+      return [...claims.values()]
+        .filter((claim) => (claim.status === "Submitted" || claim.status === "InReview"))
+        .filter((claim) => now_ms - new Date(claim.submittedOn).getTime() > fourteenDaysInMs)
+        .sort((a, b) => a.submittedOn.localeCompare(b.submittedOn))
+        .map((claim) => {
+          const provider = findProvider(claim.providerId);
+          const daysWaiting = Math.floor(
+            (now_ms - new Date(claim.submittedOn).getTime()) / (24 * 60 * 60 * 1000)
+          );
+          return {
+            claimRef: claim.claimRef,
+            memberRef: claim.memberRef,
+            treatmentType: claim.treatmentType,
+            clinicName: provider?.name ?? "Unknown",
+            amountPounds: claim.amountPence / 100,
+            daysWaiting,
+          };
+        });
     },
 
     async close() {},
