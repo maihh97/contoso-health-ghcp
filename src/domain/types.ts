@@ -71,3 +71,12 @@ export interface ClaimEvent {
   occurredOn: string;
   note: string | null;
 }
+
+export interface OperationsReportItem {
+  claimRef: string;
+  memberRef: string;
+  treatmentType: TreatmentType;
+  clinicName: string;
+  amountPounds: number;
+  daysWaiting: number;
+}

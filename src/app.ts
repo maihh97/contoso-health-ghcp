@@ -355,6 +355,11 @@ export function createApp({ repository, logger, storage, publicDir = defaultPubl
     sendJson(res, 200, { claim: toClaimView(result.claim) });
   }
 
+  async function getOperationsReport({ res }: RouteContext): Promise<void> {
+    const items = await repository.listOperationsReport();
+    sendJson(res, 200, { items });
+  }
+
   const routes: Route[] = [
     { method: "GET", pattern: /^\/api\/health$/, handle: getHealth },
     { method: "GET", pattern: /^\/api\/plans$/, handle: getPlans },
@@ -365,6 +370,7 @@ export function createApp({ repository, logger, storage, publicDir = defaultPubl
     { method: "POST", pattern: /^\/api\/claims$/, handle: submitClaim },
     { method: "GET", pattern: /^\/api\/claims\/([^/]+)$/, handle: getClaim },
     { method: "PATCH", pattern: /^\/api\/claims\/([^/]+)\/status$/, handle: changeClaimStatus },
+    { method: "GET", pattern: /^\/api\/operations\/report$/, handle: getOperationsReport },
   ];
 
   async function serveStaticFile(req: IncomingMessage, res: ServerResponse, url: URL): Promise<void> {
