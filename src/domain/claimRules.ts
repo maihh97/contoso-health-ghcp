@@ -1,5 +1,5 @@
 import { formatPence, parsePoundsToPence } from "./money.ts";
-import type { ClaimStatus, Member, Plan, TreatmentType } from "./types.ts";
+import type { Claim, ClaimEvent, ClaimStatus, Member, Plan, TreatmentType } from "./types.ts";
 
 export const claimStatuses: readonly ClaimStatus[] = [
   "Submitted",
@@ -72,6 +72,22 @@ export function isClaimRef(value: string): boolean {
 /** Claim references look like CLM-005001. */
 export function formatClaimRef(claimNumber: number): string {
   return `CLM-${String(claimNumber).padStart(6, "0")}`;
+}
+
+/** Builds a text summary that contains claim details and timeline, but no member data. */
+export function formatClaimSummary(claim: Claim, events: readonly ClaimEvent[]): string {
+  const lines = [
+    "Claim summary",
+    `Claim reference: ${claim.claimRef}`,
+    `Treatment: ${claim.treatmentType}`,
+    `Clinic: ${claim.providerName}`,
+    `Amount: ${formatPence(claim.amountPence)}`,
+    `Status: ${statusLabel[claim.status]}`,
+    `Submitted: ${claim.submittedOn}`,
+    "Timeline:",
+    ...events.map((event) => `- ${statusLabel[event.status]}: ${event.occurredOn}`),
+  ];
+  return `${lines.join("\n")}\n`;
 }
 
 export interface NewClaimInput {

@@ -401,6 +401,12 @@ main {
   margin-bottom: var(--space-4);
 }
 
+.details__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .details__subheading {
   margin-top: var(--space-5);
   margin-bottom: var(--space-3);

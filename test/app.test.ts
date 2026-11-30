@@ -159,6 +159,38 @@ describe("Contoso Health API", () => {
     assert.deepEqual(await response.json(), { error: "We could not find that claim." });
   });
 
+  test("GET /api/claims/:claimRef/summary downloads a claim summary", async () => {
+    const response = await fetch(`${app.baseUrl}/api/claims/CLM-001001/summary`);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("content-disposition"), 'attachment; filename="CLM-001001-summary.txt"');
+    assert.match(response.headers.get("content-type") ?? "", /^text\/plain/);
+    const summary = await response.text();
+    assert.match(summary, /Claim reference: CLM-001001/);
+    assert.match(summary, /Treatment:/);
+    assert.match(summary, /Clinic:/);
+    assert.match(summary, /Amount: £/);
+    assert.match(summary, /Status:/);
+    assert.match(summary, /Submitted:/);
+    assert.match(summary, /Timeline:/);
+  });
+
+  test("GET /api/claims/:claimRef/summary returns 404 for a missing claim", async () => {
+    const response = await fetch(`${app.baseUrl}/api/claims/CLM-999999/summary`);
+    assert.equal(response.status, 404);
+  });
+
+  test("claim summaries do not include member personal data", async () => {
+    const claim = loadTestSeed().claims.find((candidate) => candidate.claimRef === "CLM-001001");
+    const member = loadTestSeed().members.find((candidate) => candidate.memberRef === claim?.memberRef);
+    assert.ok(member);
+    const summaryResponse = await fetch(`${app.baseUrl}/api/claims/CLM-001001/summary`);
+    const summary = await summaryResponse.text();
+
+    assert.doesNotMatch(summary, new RegExp(member.fullName, "i"));
+    assert.doesNotMatch(summary, new RegExp(member.email, "i"));
+    assert.doesNotMatch(summary, new RegExp(member.dateOfBirth, "i"));
+  });
+
   test("unknown API routes return 404 as JSON", async () => {
     const response = await fetch(`${app.baseUrl}/api/nothing-here`);
     assert.equal(response.status, 404);
