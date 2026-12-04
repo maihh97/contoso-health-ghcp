@@ -1,5 +1,5 @@
 ---
-name: Planner
+name: BUPA Planner
 description: Turns an issue or idea into a short, step-by-step plan for Contoso Health before any code is written. It only reads the code. Use it to agree the approach first.
 tools: ["read", "search"]
 disable-model-invocation: true
