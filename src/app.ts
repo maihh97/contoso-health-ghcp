@@ -6,6 +6,7 @@ import type { StorageMode } from "./config.ts";
 import type { ClaimRepository } from "./data/repository.ts";
 import {
   claimStatuses,
+  checkTreatmentCover,
   isClaimRef,
   isClaimStatus,
   isMemberRef,
@@ -322,6 +323,32 @@ export function createApp({ repository, logger, storage, publicDir = defaultPubl
     sendJson(res, 201, { claim: toClaimView(claim) });
   }
 
+  async function checkCover({ req, res }: RouteContext): Promise<void> {
+    const body = await readJsonBody(req);
+    const memberRef = readText(body.memberRef).trim();
+    const member = isMemberRef(memberRef) ? await repository.getMember(memberRef) : null;
+    if (!member) {
+      sendJson(res, 404, { error: "We could not find that member." });
+      return;
+    }
+
+    const plan = await requirePlan(member);
+    const amount = typeof body.amount === "number" ? String(body.amount) : readText(body.amount);
+    const result = checkTreatmentCover(
+      { treatmentType: readText(body.treatmentType), amount },
+      member,
+      plan,
+    );
+    sendJson(res, 200, {
+      plan: {
+        name: plan.name,
+        perClaimLimitPence: plan.perClaimLimitPence,
+        excludedTreatments: plan.excludedTreatments,
+      },
+      result,
+    });
+  }
+
   async function changeClaimStatus({ req, res, params }: RouteContext): Promise<void> {
     const claimRef = params[0] ?? "";
     const body = await readJsonBody(req);
@@ -363,6 +390,7 @@ export function createApp({ repository, logger, storage, publicDir = defaultPubl
     { method: "GET", pattern: /^\/api\/members\/([^/]+)$/, handle: getMember },
     { method: "GET", pattern: /^\/api\/claims$/, handle: getClaims },
     { method: "POST", pattern: /^\/api\/claims$/, handle: submitClaim },
+    { method: "POST", pattern: /^\/api\/cover-check$/, handle: checkCover },
     { method: "GET", pattern: /^\/api\/claims\/([^/]+)$/, handle: getClaim },
     { method: "PATCH", pattern: /^\/api\/claims\/([^/]+)\/status$/, handle: changeClaimStatus },
   ];

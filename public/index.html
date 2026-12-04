@@ -86,6 +86,30 @@
         </div>
 
         <aside class="layout__side">
+          <section class="card" aria-labelledby="cover-heading">
+            <h2 id="cover-heading">Check treatment cover</h2>
+            <p class="card__hint">This check is not a claim decision. We still check your claim when you submit it.</p>
+            <p id="cover-plan" class="cover-plan" aria-live="polite"></p>
+            <form id="cover-form" class="cover-form" novalidate>
+              <div id="cover-errors" class="errors" role="alert" hidden></div>
+
+              <div class="field">
+                <label for="cover-treatment">Treatment</label>
+                <select id="cover-treatment" name="treatmentType" aria-describedby="cover-errors">
+                  <option value="">Choose a treatment</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="cover-amount">Amount (pounds)</label>
+                <input id="cover-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="For example, 45.50" aria-describedby="cover-errors">
+              </div>
+
+              <button type="submit" class="button">Check cover</button>
+              <div id="cover-result" class="cover-result" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+            </form>
+          </section>
+
           <section class="card" aria-labelledby="submit-heading">
             <h2 id="submit-heading">Submit a claim</h2>
             <p class="card__hint">Tell us about a treatment you have paid for. We usually reply within 5 working days.</p>

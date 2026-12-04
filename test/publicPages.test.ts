@@ -41,6 +41,17 @@ describe("claims page", () => {
     assert.match(html, /<div\b[^>]*id="form-errors"[^>]*role="alert"/);
   });
 
+  test("provides accessible treatment-cover controls, errors and results", () => {
+    assert.match(html, /<form id="cover-form"/);
+    for (const id of ["cover-treatment", "cover-amount"]) {
+      assert.match(html, new RegExp(`<label for="${id}">[^<]+<\\/label>`));
+      assert.match(html, new RegExp(`id="${id}"[^>]*aria-describedby="cover-errors"`));
+    }
+    assert.match(html, /id="cover-errors"[^>]*role="alert"/);
+    assert.match(html, /id="cover-result"[^>]*role="status"[^>]*aria-live="polite"/);
+    assert.match(html, /This check is not a claim decision/);
+  });
+
   test("has a caption on the claims table", () => {
     assert.match(html, /<caption[^>]*>Your claims<\/caption>/);
   });
