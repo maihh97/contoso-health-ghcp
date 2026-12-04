@@ -186,6 +186,7 @@ test/               Tests for Node's built-in test runner
 | `GET /api/members/{memberRef}` | One member. |
 | `GET /api/claims?memberRef=&status=` | Claims, newest first. Both filters are optional. |
 | `GET /api/claims/{claimRef}` | One claim and everything that has happened to it. |
+| `POST /api/cover-check` | Checks a treatment and amount in pounds against the selected member's plan: `{ memberRef, treatmentType, amount }`. This is not a claim decision. |
 | `POST /api/claims` | Submits a claim: `{ memberRef, providerId, treatmentType, amount, notes }`, with the amount in pounds, for example `"45.50"`. |
 | `PATCH /api/claims/{claimRef}/status` | Moves a claim to a new status: `{ status, note }`. |
 

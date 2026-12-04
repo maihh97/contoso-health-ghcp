@@ -212,6 +212,35 @@ describe("Contoso Health API", () => {
     });
   });
 
+  test("POST /api/cover-check uses the selected member's current plan", async () => {
+    const body = { treatmentType: "Talking therapy", amount: "45.50" };
+    const plusResponse = await postJson(app.baseUrl, "/api/cover-check", { ...body, memberRef: "CH-100004" });
+    const plusCheck = (await plusResponse.json()) as {
+      plan: { name: string };
+      result: { status: string };
+    };
+    assert.equal(plusCheck.plan.name, "Plus");
+    assert.equal(plusCheck.result.status, "covered");
+
+    const essentialResponse = await postJson(app.baseUrl, "/api/cover-check", { ...body, memberRef: "CH-100002" });
+    const essentialCheck = (await essentialResponse.json()) as {
+      plan: { name: string };
+      result: { status: string };
+    };
+    assert.equal(essentialCheck.plan.name, "Essential");
+    assert.equal(essentialCheck.result.status, "not-covered");
+  });
+
+  test("POST /api/cover-check returns 404 for an unknown member", async () => {
+    const response = await postJson(app.baseUrl, "/api/cover-check", {
+      memberRef: "CH-999999",
+      treatmentType: "Physiotherapy",
+      amount: "45.50",
+    });
+    assert.equal(response.status, 404);
+    assert.deepEqual(await response.json(), { error: "We could not find that member." });
+  });
+
   test("POST /api/claims returns 400 when the clinic does not offer the treatment", async () => {
     const response = await postJson(app.baseUrl, "/api/claims", {
       memberRef: "CH-100004",

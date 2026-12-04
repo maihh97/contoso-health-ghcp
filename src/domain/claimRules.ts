@@ -86,6 +86,43 @@ export type NewClaimResult =
   | { ok: true; amountPence: number }
   | { ok: false; errors: string[] };
 
+export type TreatmentCoverResult =
+  | { status: "covered"; amountPence: number }
+  | { status: "not-covered" }
+  | { status: "above-limit"; limitPence: number }
+  | { status: "invalid"; errors: string[] };
+
+export function checkTreatmentCover(
+  input: Pick<NewClaimInput, "treatmentType" | "amount">,
+  member: Member,
+  plan: Plan,
+): TreatmentCoverResult {
+  if (member.planCode !== plan.code) {
+    throw new Error(`Plan ${plan.code} is not the plan for member ${member.memberRef}.`);
+  }
+
+  const treatmentType = isTreatmentType(input.treatmentType) ? input.treatmentType : null;
+  const amount = checkAmount(input.amount, plan);
+  const errors: string[] = [];
+
+  if (treatmentType === null) {
+    errors.push("Choose a treatment.");
+  }
+  if ("error" in amount && amount.kind === "invalid") {
+    errors.push(amount.error);
+  }
+  if (errors.length > 0) {
+    return { status: "invalid", errors };
+  }
+  if (treatmentType !== null && plan.excludedTreatments.includes(treatmentType)) {
+    return { status: "not-covered" };
+  }
+  if ("error" in amount) {
+    return { status: "above-limit", limitPence: plan.perClaimLimitPence };
+  }
+  return { status: "covered", amountPence: amount.amountPence };
+}
+
 /** Checks a new claim against the member's plan. Returns every problem, in the order of the form. */
 export function validateNewClaim(input: NewClaimInput, member: Member, plan: Plan): NewClaimResult {
   if (member.planCode !== plan.code) {
@@ -120,20 +157,26 @@ export function validateNewClaim(input: NewClaimInput, member: Member, plan: Pla
   return { ok: true, amountPence: amount.amountPence };
 }
 
-function checkAmount(text: string, plan: Plan): { amountPence: number } | { error: string } {
+type AmountCheck =
+  | { amountPence: number }
+  | { error: string; kind: "invalid" }
+  | { error: string; kind: "above-limit" };
+
+function checkAmount(text: string, plan: Plan): AmountCheck {
   const trimmed = text.trim();
   const pence = parsePoundsToPence(trimmed);
 
   if (pence === null) {
     return isNegativeNumber(trimmed)
-      ? { error: "Enter an amount more than £0." }
-      : { error: "Enter an amount in pounds and pence, for example 45.50." };
+      ? { kind: "invalid", error: "Enter an amount more than £0." }
+      : { kind: "invalid", error: "Enter an amount in pounds and pence, for example 45.50." };
   }
   if (pence <= 0) {
-    return { error: "Enter an amount more than £0." };
+    return { kind: "invalid", error: "Enter an amount more than £0." };
   }
   if (pence > plan.perClaimLimitPence) {
     return {
+      kind: "above-limit",
       error: `Your plan pays up to ${formatPence(plan.perClaimLimitPence)} per claim. Enter a smaller amount.`,
     };
   }

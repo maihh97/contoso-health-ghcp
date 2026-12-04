@@ -14,6 +14,12 @@ const elements = {
   form: document.querySelector("#claim-form"),
   formErrors: document.querySelector("#form-errors"),
   formSuccess: document.querySelector("#form-success"),
+  coverForm: document.querySelector("#cover-form"),
+  coverErrors: document.querySelector("#cover-errors"),
+  coverPlan: document.querySelector("#cover-plan"),
+  coverResult: document.querySelector("#cover-result"),
+  coverTreatment: document.querySelector("#cover-treatment"),
+  coverAmount: document.querySelector("#cover-amount"),
   treatment: document.querySelector("#treatment"),
   clinic: document.querySelector("#clinic"),
   amount: document.querySelector("#amount"),
@@ -35,6 +41,7 @@ const state = {
   memberRef: defaultMemberRef,
   openClaimRef: null,
   lastOpener: null,
+  coverRequestId: 0,
 };
 
 function formatPence(pence) {
@@ -112,15 +119,35 @@ function renderPlanDetails() {
   );
 }
 
+function renderCoverPlan() {
+  const member = currentMember();
+  const plan = state.plans.find((candidate) => candidate.code === member?.planCode);
+  if (!member || !plan) {
+    elements.coverPlan.textContent = "";
+    return;
+  }
+  const treatment = elements.coverTreatment.value;
+  const coverage = treatment
+    ? plan.excludedTreatments.includes(treatment)
+      ? `${treatment} is not covered by this plan.`
+      : `${treatment} is not excluded by this plan.`
+    : "Choose a treatment to check whether it is covered.";
+  elements.coverPlan.textContent = `Your plan: ${plan.name}. Per-claim limit: ${formatPence(plan.perClaimLimitPence)}. ${coverage}`;
+}
+
 function renderTreatmentOptions() {
   const treatments = [...new Set(state.providers.map((provider) => provider.treatmentType))].sort();
-  elements.treatment.replaceChildren(
+  const options = [
     createElement("option", { text: "Choose a treatment", attributes: { value: "" } }),
     ...treatments.map((treatment) => createElement("option", { text: treatment, attributes: { value: treatment } })),
+  ];
+  elements.coverTreatment.replaceChildren(...options.map((option) => option.cloneNode(true)));
+  elements.treatment.replaceChildren(
+    ...options,
   );
 }
 
-function renderClinicOptions() {
+function renderClinicOptions(autoSelect = true) {
   const treatment = elements.treatment.value;
   const clinics = state.providers.filter((provider) => !treatment || provider.treatmentType === treatment);
   elements.clinic.replaceChildren(
@@ -129,7 +156,7 @@ function renderClinicOptions() {
       createElement("option", { text: `${provider.name}, ${provider.city}`, attributes: { value: String(provider.id) } }),
     ),
   );
-  if (clinics.length === 1 && treatment) {
+  if (autoSelect && clinics.length === 1 && treatment) {
     elements.clinic.value = String(clinics[0].id);
   }
 }
@@ -230,6 +257,111 @@ function clearFormMessages() {
   elements.formSuccess.textContent = "";
 }
 
+function clearCoverResult() {
+  state.coverRequestId += 1;
+  elements.coverForm.querySelector("button[type=submit]").disabled = false;
+  elements.coverErrors.hidden = true;
+  elements.coverErrors.replaceChildren();
+  elements.coverResult.hidden = true;
+  elements.coverResult.replaceChildren();
+  elements.coverTreatment.removeAttribute("aria-invalid");
+  elements.coverAmount.removeAttribute("aria-invalid");
+  renderCoverPlan();
+}
+
+function showCoverErrors(messages) {
+  elements.coverErrors.replaceChildren(
+    createElement("p", { className: "errors__title", text: "There is a problem" }),
+    createElement("ul", {}, messages.map((message) => createElement("li", { text: message }))),
+  );
+  elements.coverErrors.hidden = false;
+}
+
+function fillClaimForm(treatmentType, amount) {
+  elements.treatment.value = treatmentType;
+  elements.amount.value = amount;
+  renderClinicOptions(false);
+  clearFormMessages();
+  elements.clinic.focus();
+}
+
+async function checkCover(event) {
+  event.preventDefault();
+  clearCoverResult();
+  const requestId = state.coverRequestId;
+  const checkButton = elements.coverForm.querySelector("button[type=submit]");
+  checkButton.disabled = true;
+  try {
+    const result = await requestJson("/api/cover-check", {
+      method: "POST",
+      body: JSON.stringify({
+        memberRef: state.memberRef,
+        treatmentType: elements.coverTreatment.value,
+        amount: elements.coverAmount.value,
+      }),
+    });
+    if (requestId !== state.coverRequestId) return;
+    if (!result.ok) {
+      showCoverErrors([result.body.error ?? "Sorry, we could not check your cover. Please try again."]);
+      return;
+    }
+
+    const { plan, result: cover } = result.body;
+    const treatmentType = elements.coverTreatment.value;
+    const excluded = plan.excludedTreatments.includes(treatmentType);
+    const planSummary = createElement("p", {
+      className: "cover-result__plan",
+      text: `Selected plan: ${plan.name}. Per-claim limit: ${formatPence(plan.perClaimLimitPence)}. Treatment ${excluded ? "is excluded" : "is not excluded"} by this plan.`,
+    });
+    let title;
+    let message;
+    if (cover.status === "covered") {
+      title = "Covered and within limit";
+      message = "This treatment is covered and the amount is within your per-claim limit.";
+    } else if (cover.status === "not-covered") {
+      title = "Treatment not covered";
+      message = `${treatmentType} is not covered by the ${plan.name} plan.`;
+    } else if (cover.status === "above-limit") {
+      title = "Amount above per-claim limit";
+      message = `The amount is above the ${plan.name} plan's per-claim limit of ${formatPence(cover.limitPence)}.`;
+    } else {
+      title = "Check your details";
+      message = cover.errors.join(" ");
+      showCoverErrors(cover.errors);
+      elements.coverTreatment.toggleAttribute("aria-invalid", cover.errors.includes("Choose a treatment."));
+      elements.coverAmount.toggleAttribute(
+        "aria-invalid",
+        cover.errors.some((error) => error.startsWith("Enter an amount")),
+      );
+    }
+
+    const resultContent = [
+      planSummary,
+      createElement("p", { className: "cover-result__title", text: title }),
+      createElement("p", { text: message }),
+    ];
+    if (cover.status === "covered") {
+      const useDetails = createElement("button", {
+        className: "button button--secondary",
+        text: "Use these details in your claim form",
+        attributes: { type: "button" },
+      });
+      useDetails.addEventListener("click", () => fillClaimForm(treatmentType, elements.coverAmount.value));
+      resultContent.push(useDetails);
+    }
+    elements.coverResult.replaceChildren(...resultContent);
+    elements.coverResult.hidden = false;
+  } catch {
+    if (requestId === state.coverRequestId) {
+      showCoverErrors(["Sorry, we could not check your cover. Check your connection and try again."]);
+    }
+  } finally {
+    if (requestId === state.coverRequestId) {
+      checkButton.disabled = false;
+    }
+  }
+}
+
 function showFormErrors(messages) {
   elements.formErrors.replaceChildren(
     createElement("p", { className: "errors__title", text: "There is a problem" }),
@@ -277,6 +409,7 @@ async function changeMember() {
   state.openClaimRef = null;
   state.lastOpener = null;
   clearFormMessages();
+  clearCoverResult();
   renderPlanDetails();
   try {
     await loadClaims();
@@ -300,6 +433,9 @@ async function start() {
     if (event.key === "Escape") closeDetails();
   });
   elements.treatment.addEventListener("change", renderClinicOptions);
+  elements.coverTreatment.addEventListener("change", clearCoverResult);
+  elements.coverAmount.addEventListener("input", clearCoverResult);
+  elements.coverForm.addEventListener("submit", checkCover);
   elements.form.addEventListener("submit", submitClaim);
 
   try {
@@ -317,6 +453,7 @@ async function start() {
     renderMemberPicker();
     renderPlanDetails();
     renderTreatmentOptions();
+    renderCoverPlan();
     renderClinicOptions();
     await loadClaims();
   } catch {
