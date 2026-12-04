@@ -8,7 +8,7 @@ import { createApp } from "../src/app.ts";
 import { createMemoryRepository } from "../src/data/memoryRepository.ts";
 import type { ClaimRepository } from "../src/data/repository.ts";
 import { createLogger } from "../src/logger.ts";
-import { loadTestSeed } from "./helpers.ts";
+import { loadTestSeed, testMember } from "./helpers.ts";
 
 interface TestServer {
   baseUrl: string;
@@ -157,6 +157,75 @@ describe("Contoso Health API", () => {
     const response = await fetch(`${app.baseUrl}/api/claims/CLM-999999`);
     assert.equal(response.status, 404);
     assert.deepEqual(await response.json(), { error: "We could not find that claim." });
+  });
+
+  test("downloads a plain-text summary with the claim details and timeline in plain English", async () => {
+    const seed = loadTestSeed();
+    seed.members.push(testMember);
+    seed.claims = [{
+      claimRef: "CLM-900001",
+      memberRef: testMember.memberRef,
+      providerId: 1,
+      providerName: "Example Test Clinic",
+      treatmentType: "Physiotherapy",
+      amountPence: 4550,
+      status: "InformationRequested",
+      submittedOn: "2026-11-10T09:00:00.000Z",
+      lastUpdatedOn: "2026-11-12T09:00:00.000Z",
+      decisionOn: null,
+      notes: `${testMember.fullName}, ${testMember.email}, ${testMember.dateOfBirth}`,
+    }];
+    seed.events = [
+      { claimRef: "CLM-900001", status: "Submitted", occurredOn: "2026-11-10T09:00:00.000Z", note: testMember.fullName },
+      { claimRef: "CLM-900001", status: "InReview", occurredOn: "2026-11-11T09:00:00.000Z", note: testMember.email },
+      { claimRef: "CLM-900001", status: "InformationRequested", occurredOn: "2026-11-12T09:00:00.000Z", note: testMember.dateOfBirth },
+    ];
+    const summaryApp = await startServer(createMemoryRepository(seed));
+    try {
+      const response = await fetch(`${summaryApp.baseUrl}/api/claims/CLM-900001/summary`);
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get("content-type"), "text/plain; charset=utf-8");
+      assert.equal(response.headers.get("content-disposition"), 'attachment; filename="CLM-900001-summary.txt"');
+      assert.equal(response.headers.get("cache-control"), "no-store");
+      const text = await response.text();
+      assert.equal(text, [
+        "Claim reference: CLM-900001",
+        "Treatment: Physiotherapy",
+        "Clinic: Example Test Clinic",
+        "Amount: £45.50",
+        "Status: We need more information",
+        "Submitted: 10 Nov 2026",
+        "",
+        "What has happened",
+        "10 Nov 2026: Submitted",
+        "11 Nov 2026: In review",
+        "12 Nov 2026: We need more information",
+        "",
+      ].join("\n"));
+      assert.equal(Number(response.headers.get("content-length")), Buffer.byteLength(text));
+      for (const personalDetail of [testMember.fullName, testMember.email, testMember.dateOfBirth, testMember.memberRef]) {
+        assert.ok(!text.includes(personalDetail), personalDetail);
+        assert.ok(!JSON.stringify(summaryApp.logLines).includes(personalDetail), personalDetail);
+      }
+    } finally {
+      await summaryApp.close();
+    }
+  });
+
+  test("summary downloads return 404 for missing or invalid references without attachment headers", async () => {
+    for (const claimRef of ["CLM-999999", "not-a-claim", "CLM-001001%22", "%E0%A4%A"]) {
+      const response = await fetch(`${app.baseUrl}/api/claims/${claimRef}/summary`);
+      assert.equal(response.status, 404, claimRef);
+      assert.deepEqual(await response.json(), { error: "We could not find that claim." });
+      assert.equal(response.headers.get("content-disposition"), null);
+    }
+  });
+
+  test("summary downloads only accept GET requests", async () => {
+    const response = await fetch(`${app.baseUrl}/api/claims/CLM-001001/summary`, { method: "POST" });
+    assert.equal(response.status, 405);
+    assert.equal(response.headers.get("allow"), "GET");
+    assert.equal(response.headers.get("content-disposition"), null);
   });
 
   test("unknown API routes return 404 as JSON", async () => {
