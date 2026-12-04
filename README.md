@@ -186,6 +186,7 @@ test/               Tests for Node's built-in test runner
 | `GET /api/members/{memberRef}` | One member. |
 | `GET /api/claims?memberRef=&status=` | Claims, newest first. Both filters are optional. |
 | `GET /api/claims/{claimRef}` | One claim and everything that has happened to it. |
+| `GET /api/claims/{claimRef}/summary` | Downloads a plain-text file named `{claimRef}-summary.txt`. Includes the claim reference, treatment, clinic, amount in pounds, status, submission date and timeline. Returns 404 if the claim is not found. Leaves out member names, email addresses, dates of birth and free-text notes. |
 | `POST /api/claims` | Submits a claim: `{ memberRef, providerId, treatmentType, amount, notes }`, with the amount in pounds, for example `"45.50"`. |
 | `PATCH /api/claims/{claimRef}/status` | Moves a claim to a new status: `{ status, note }`. |
 

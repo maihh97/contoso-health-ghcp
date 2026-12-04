@@ -11,6 +11,8 @@ const elements = {
   detailsFacts: document.querySelector("#details-facts"),
   detailsTimeline: document.querySelector("#details-timeline"),
   closeDetails: document.querySelector("#close-details"),
+  downloadSummary: document.querySelector("#download-summary"),
+  downloadError: document.querySelector("#download-error"),
   form: document.querySelector("#claim-form"),
   formErrors: document.querySelector("#form-errors"),
   formSuccess: document.querySelector("#form-success"),
@@ -169,6 +171,7 @@ function fact(term, description) {
 }
 
 function renderDetails(claim, events) {
+  elements.downloadError.hidden = true;
   const clinic = state.providers.find((provider) => provider.id === claim.providerId);
   const facts = [
     fact("Status", statusPill(claim.status, claim.statusLabel)),
@@ -222,6 +225,38 @@ function closeDetails() {
   markSelectedRow();
   if (state.lastOpener && document.contains(state.lastOpener)) state.lastOpener.focus();
   state.lastOpener = null;
+}
+
+async function downloadSummary() {
+  const claimRef = state.openClaimRef;
+  if (!claimRef) return;
+  elements.downloadSummary.disabled = true;
+  elements.downloadError.hidden = true;
+  try {
+    const response = await fetch(`/api/claims/${encodeURIComponent(claimRef)}/summary`);
+    if (!response.ok) {
+      throw new Error("The summary could not be downloaded.");
+    }
+    const file = await response.blob();
+    const url = URL.createObjectURL(file);
+    const link = createElement("a", {
+      attributes: { href: url, download: `${claimRef}-summary.txt` },
+    });
+    document.body.append(link);
+    try {
+      link.click();
+    } finally {
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+  } catch {
+    if (state.openClaimRef === claimRef) {
+      elements.downloadError.textContent = "Sorry, we could not download your summary. Please try again.";
+      elements.downloadError.hidden = false;
+    }
+  } finally {
+    elements.downloadSummary.disabled = false;
+  }
 }
 
 function clearFormMessages() {
@@ -296,6 +331,7 @@ async function start() {
   elements.memberPicker.addEventListener("change", changeMember);
   elements.claimsBody.addEventListener("click", handleClaimsClick);
   elements.closeDetails.addEventListener("click", closeDetails);
+  elements.downloadSummary.addEventListener("click", downloadSummary);
   elements.details.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeDetails();
   });
